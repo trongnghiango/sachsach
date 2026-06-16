@@ -1,0 +1,35 @@
+# Secrets and private config
+.env
+.env.*
+
+# Python Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Package managers and bundlers
+node_modules/
+dist/
+build/
+.bun/
+*.log
+
+# Temporary files created by pipeline
+*_temp.epub
+*_raw.md
+*.tmp
+temp/
+tmp/
+
+# Document and book files (data, not source code)
+*.pdf
+*.epub
+*.mobi
+*.azw3
+*.md
+!README.md
+
+# System files
+.DS_Store
+Thumbs.db

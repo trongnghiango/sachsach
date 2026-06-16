@@ -1,0 +1,339 @@
+[
+  {
+    "name": "remove_svg_cover",
+    "pattern": "<div>\\s*<svg.*?</svg>\\s*</div>",
+    "repl": "",
+    "flags": "re.DOTALL"
+  },
+  {
+    "name": "remove_calibre_anchors",
+    "pattern": "\\[\\]\\{#[^}]*\\}",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_calibre_classes",
+    "pattern": "\\{.calibre[0-9]*\\}",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_html_markers",
+    "pattern": "\\{=html\\}",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "fix_syntax_error_links",
+    "pattern": "\\]\\s*(\\)?)\\s*\\(\\s*#?index_split_[^)]+\\)",
+    "repl": "]\\1",
+    "flags": ""
+  },
+  {
+    "name": "strip_internal_links",
+    "pattern": "\\[([^\\]]+)\\]\\(\\s*#?index_split_[^)]+\\)",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "remove_redundant_brackets_from_headings_lists",
+    "pattern": "\\[([^\\]]+?)\\](?!\\s*\\()",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "convert_section_headings",
+    "pattern": "^\\*\\*PHẦN\\s+([^*]+)\\*\\*$",
+    "repl": "# PHẦN \\1",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "convert_chapter_headings",
+    "pattern": "^\\*\\*CHƯƠNG\\s+([^*]+)\\*\\*$",
+    "repl": "## CHƯƠNG \\1",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "convert_paragraph_headings",
+    "pattern": "^\\*\\*?§([^*]+)\\*\\*?$",
+    "repl": "## §\\1",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "convert_numeric_subheadings",
+    "pattern": "^\\*\\*\\*([0-9]+\\.\\s*[^*]+)\\*\\*\\*$",
+    "repl": "### \\1",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "convert_alpha_subheadings",
+    "pattern": "^\\*\\*\\*([a-z]\\)\\s*[^*]+)\\*\\*\\*$",
+    "repl": "### \\1",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "clean_double_bracket_footnotes",
+    "pattern": "\\[\\s*\\\\?\\[\\s*([0-9]+)\\s*\\\\?\\]\\s*(?:\\*?,?\\*?)?(\\)?)\\s*\\]",
+    "repl": "[\\1]\\2",
+    "flags": ""
+  },
+  {
+    "name": "clean_bracket_footnotes",
+    "pattern": "\\[([^\\[\\]]*)?\\\\?\\[([0-9]+)\\\\?\\](,\\s*)?\\]",
+    "repl": "\\1[\\2]\\3",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_words_with_footnote",
+    "pattern": "(\\w+)\\[(\\w+)?\\[([0-9]+)\\]\\]",
+    "repl": "\\1\\2[\\3]",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_words_simple",
+    "pattern": "(\\w+)\\[(\\w+)\\]",
+    "repl": "\\1\\2",
+    "flags": ""
+  },
+  {
+    "name": "clean_remaining_footnotes",
+    "pattern": "\\\\?\\[([0-9]+)\\\\?\\]",
+    "repl": "[\\1]",
+    "flags": ""
+  },
+  {
+    "name": "unescape_numbers",
+    "pattern": "(\\d+)\\\\\\.",
+    "repl": "\\1.",
+    "flags": ""
+  },
+  {
+    "name": "unescape_hyphens",
+    "pattern": "\\\\-",
+    "repl": "-",
+    "flags": ""
+  },
+  {
+    "name": "merge_soft_line_breaks",
+    "pattern": "([^\\n])\\n(?!\\n|^\\s*[-*+]\\s+|^#+ |^\\s*\\d+\\.\\s+|^\\s*>|^\\s*```|^\\s*---)",
+    "repl": "\\1 ",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "fix_escaped_list_parentheses",
+    "pattern": "([a-zA-Z0-9])\\\\\\)",
+    "repl": "\\1.",
+    "flags": ""
+  },
+
+  {
+    "name": "clean_footnote_extra_chars",
+    "pattern": "\\[(\\d+)\\s*\\*\\.\\]|\\[(\\d+)\\.\\]",
+    "repl": "[\\g<1>\\g<2>]",
+    "flags": ""
+  },
+  {
+    "name": "unescape_word",
+    "pattern": "\\\\([a-zA-Z]+)\\\\",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "clean_malformed_footnote_dot_star",
+    "pattern": "\\[(\\d+)\\s*\\*\\s*\\.\\s*\\]",
+    "repl": "[\\g<1>]",
+    "flags": ""
+  },
+  {
+    "name": "clean_regex_group_artifact",
+    "pattern": "\\[\\\\g<\\d+>\\\\g<\\d+>\\]",
+    "repl": " ",
+    "flags": ""
+  },
+  {
+    "name": "clean_trailing_toc_fragment",
+    "pattern": "\\n{2,}\\s*-\\s*THIÊN THƯỢNG(?:\\s*\\n\\s*-\\s*\\d+)+(?:\\s*\\n\\s*-\\s*THIÊN HẠ(?:\\s*\\n\\s*-\\s*\\d+)+)?\\s*$",
+    "repl": "",
+    "flags": "re.DOTALL"
+  },
+  {
+    "name": "remove_calibre_divs",
+    "pattern": "::: {#index_split_\\d+\\.html_calibre_pb_\\d+ \\.calibre\\d+} :::",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_tabs",
+    "pattern": "\\t",
+    "repl": " ",
+    "flags": ""
+  },
+  {
+    "name": "normalize_escaped_spaces",
+    "pattern": "\\\\ ",
+    "repl": " ",
+    "flags": ""
+  },
+  {
+    "name": "collapse_multiple_spaces",
+    "pattern": " {2,}",
+    "repl": " ",
+    "flags": ""
+  },
+  {
+    "name": "remove_empty_brackets",
+    "pattern": "\\[ \\]",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_misplaced_backslashes",
+    "pattern": "\\\\([^\\\\]+)\\\\",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "repair_orphaned_footnotes",
+    "pattern": "([.,;)])(\\d+)",
+    "repl": "\\1[\\2]",
+    "flags": ""
+  },
+  {
+    "name": "remove_image_placeholders",
+    "pattern": "!\\[.*?\\]\\([^)]*?\\)",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "cleanup_footnote_dot_inside_brackets",
+    "pattern": "\\\\[(\\\\d+)[ ]*\\\\.\\\\]",
+    "repl": "[\\\\1]",
+    "flags": ""
+  },
+  {
+    "name": "cleanup_number_thousands_separator",
+    "pattern": "(\\\\d+)\\\\.\\\\[(\\\\d{3,})\\\\]",
+    "repl": "\\\\1.\\\\2",
+    "flags": ""
+  },
+  {
+    "name": "cleanup_page_reference_brackets",
+    "pattern": "(tr\\\\.)\\\\[(\\\\d+)\\\\]",
+    "repl": "\\\\1\\\\2",
+    "flags": ""
+  },
+  {
+    "name": "footnote_broken_star_dot_star",
+    "pattern": "\\[(\\d+)\\s+\\*\\.\\*\\]",
+    "repl": "[\\1]",
+    "flags": ""
+  },
+  {
+    "name": "asterisk_word_break",
+    "pattern": "\\*[ \\t]+\\*[ \\t]*",
+    "repl": " ",
+    "flags": ""
+  },
+  {
+    "name": "number_bracketed_thousands",
+    "pattern": "(\\d+)\\.\\[000\\]",
+    "repl": "\\1.000",
+    "flags": ""
+  },
+  {
+    "name": "page_number_bracket_fix",
+    "pattern": "tr\\.\\[(\\d+)\\]",
+    "repl": "tr. \\1",
+    "flags": ""
+  },
+  {
+    "name": "list_item_orphan_number",
+    "pattern": " - (\\d+)",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "fix_double_italic_to_bold",
+    "pattern": "(?<!\\*)\\*[ \\t]+\\*(?!\\*)",
+    "repl": "**",
+    "flags": ""
+  },
+  {
+    "name": "add_space_before_footnote_after_paren",
+    "pattern": "(\\))\\s*(\\[\\d+\\])",
+    "repl": "\\1 \\2",
+    "flags": ""
+  },
+  {
+    "name": "add_space_before_uppercase_abbrev",
+    "pattern": "([a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡợùúụủũưừứựửữỳýỵỷỹđ])([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠỢÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]{2,}[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠỢÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ0-9]*[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠỢÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ])",
+    "repl": "\\1 \\2",
+    "flags": ""
+  },
+  {
+    "name": "add_space_between_word_and_number",
+    "pattern": "([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠỢÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]+)(\\d+)",
+    "repl": "\\1 \\2",
+    "flags": ""
+  },
+  {
+    "name": "remove_floating_numbers_at_start_of_line",
+    "pattern": "(^|\\n)(\\d+)\\s+([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠỢÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ])",
+    "repl": "\\1\\3",
+    "flags": ""
+  },
+  {
+    "name": "remove_toc_heading_hyphen_prefix",
+    "pattern": "^(\\s*)-\\s*((?:PHẦN|§|[A-Z])(?:[IVX]+\\.?|\\s*[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠỢÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ\\\\.]+|\\s*\\))?\\s*\\S.*)$",
+    "repl": "\\1\\2",
+    "flags": ""
+  },
+  {
+    "name": "merge_bracket_junctions",
+    "pattern": "\\]\\s*\\[",
+    "repl": " ",
+    "flags": ""
+  },
+  {
+    "name": "add_space_before_bracketed_footnote",
+    "pattern": "(\\w+\\.)(\\[.*?\\])",
+    "repl": "\\1 \\2",
+    "flags": ""
+  },
+  {
+    "name": "remove_non_numeric_square_brackets",
+    "pattern": "\\[(?!\\d+\\])([^\\]]+?)\\]",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "reformat_trailing_numbers_as_footnotes",
+    "pattern": "(\\w)(\\d+)\\b",
+    "repl": "\\1[\\2]",
+    "flags": ""
+  },
+  {
+    "name": "broken_digit_brackets",
+    "pattern": "(\\d)\\[(\\d)\\]",
+    "repl": "\\1\\2",
+    "flags": ""
+  },
+  {
+    "name": "redundant_url_parentheses",
+    "pattern": "(www\\.[^.\\s]+\\.[^.\\s]+)(\\(http[s]?://[^\\)]+\\))",
+    "repl": "\\1",
+    "flags": ""
+  },
+  {
+    "name": "malformed_bold_concatenation",
+    "pattern": "(\\*\\*[^*:]+:\\*\\*)(\\w[^:*]+\\*\\*)",
+    "repl": "\\1 \\*\\*\\2",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_number_brackets",
+    "pattern": "(\\d)\\[(\\d+)\\]",
+    "repl": "\\1\\2",
+    "flags": ""
+  }
+]
