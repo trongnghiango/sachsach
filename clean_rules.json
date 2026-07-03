@@ -1,5 +1,83 @@
 [
   {
+    "name": "fix_stray_bracket_numbers",
+    "pattern": "\\([0-9]+\\.\\s*\\[",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_cua",
+    "pattern": "(?<=[a-zA-Zàáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]) c ủa(?=[\\s,;\\.\\-:\\?\\!\\\"\\)\\]])",
+    "repl": " của",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_phai",
+    "pattern": "(?<=[a-zA-Zàáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ\\s])ph ải(?=[\\s,;\\.\\-:\\?\\!\\\"\\)\\]])",
+    "repl": "phải",
+    "flags": ""
+  },
+  {
+    "name": "fix_stray_bracket_numbers_v2",
+    "pattern": "\\s*[0-9]+\\.\\s*\\[\\s*",
+    "repl": " ",
+    "flags": "g"
+  },
+  {
+    "name": "fix_stray_brackets",
+    "pattern": "\\[\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "remove_running_headers_dac_nhan_tam",
+    "pattern": "^ĐẮC NHÂN TÂM(?:\\s+\\d+)?\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "remove_running_headers_phu_luc",
+    "pattern": "^\\s*(?:\\d+\\s+)?PHỤ LỤC\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "remove_inline_running_headers",
+    "pattern": "(?<=\\S\\s+)ĐẮC NHÂN TÂM\\s+(?=\\d+)|(?<=\\d+\\s+)PHỤ LỤC(?=\\s+|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_running_headers_dac_nhan_tam_phu_luc_combined",
+    "pattern": "^ĐẮC NHÂN TÂM(?:\\s+\\d+)?\\s+PHỤ LỤC\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "remove_nguyen_hien_le_phu_luc",
+    "pattern": "^NGUYỄN HIẾN LÊ\\s+PHỤ LỤC\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "fix_ba_trieu_ruoi",
+    "pattern": "BA TRIỆU RƢỠI",
+    "repl": "BA TRIỆU RƯỠI",
+    "flags": ""
+  },
+  {
+    "name": "fix_stray_number_bracket_at_line_end_v2",
+    "pattern": "\\(\\s*[0-9]+\\.\\s*\\[\\s*$",
+    "repl": "",
+    "flags": "m"
+  },
+  {
+    "name": "fix_stray_number_bracket_v3",
+    "pattern": "(?<=\\S)\\s*[0-9]+\\.\\s*\\[(?=\\s|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
     "name": "remove_svg_cover",
     "pattern": "<div>\\s*<svg.*?</svg>\\s*</div>",
     "repl": "",
@@ -125,7 +203,6 @@
     "repl": "\\1.",
     "flags": ""
   },
-
   {
     "name": "clean_footnote_extra_chars",
     "pattern": "\\[(\\d+)\\s*\\*\\.\\]|\\[(\\d+)\\.\\]",
@@ -334,6 +411,420 @@
     "name": "fix_broken_number_brackets",
     "pattern": "(\\d)\\[(\\d+)\\]",
     "repl": "\\1\\2",
+    "flags": ""
+  },
+  {
+    "name": "remove_calibre_heading_ids",
+    "pattern": " {#index_split_\\[\\d+\\].html_page_\\[\\d+\\].calibre\\[\\d+\\]}",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_internal_double_stars_in_italic",
+    "pattern": "(?<=\\*[^\\*]*?)\\*\\*(?=[^\\*]*?\\*)",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_bold_italic_trailing_stars",
+    "pattern": "\\*\\* \\*",
+    "repl": "*",
+    "flags": ""
+  },
+  {
+    "name": "remove_toc_dots_and_page_numbers",
+    "pattern": "\\.{10,}\\s*\\d+",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_numbered_inline_explanation",
+    "pattern": "\\s*\\d+\\s*\\]\\s*[^\\n]+",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_extra_emphasis_in_heading",
+    "pattern": "(###\\s*)\\*\\*\\*([A-ZÀ-Ỹ ]+)\\*\\*\\*",
+    "repl": "\\u0001\\u0002",
+    "flags": ""
+  },
+  {
+    "name": "remove_escaped_asterisk_page_marker",
+    "pattern": "\\\\\\*\\s*\\d+",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_repeated_book_title",
+    "pattern": "(ĐẮC NHÂN TÂM[ \\t]+){2,}",
+    "repl": "ĐẮC NHÂN TÂM",
+    "flags": ""
+  },
+  {
+    "name": "remove_broken_running_headers_dac_nhan_tam",
+    "pattern": "(?<=^|\\n)\\s*(?:\\*\\s*)?ĐẮC\\s+NHÂN(?:\\s|\\\\n|\\n)+TÂM\\s*(?:\\*\\s*)?(?=\\n|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_dac_nhan_tam_nl",
+    "pattern": "ĐẮC\\s*NHÂN(?:\\n|\\r\\n)+TÂM\\s*",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "remove_broken_running_headers_inline",
+    "pattern": "ĐẮC\\s*NHÂN(?:\\n|\\r\\n|\\s)+TÂM\\s*",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_phu_luc",
+    "pattern": "(?<=\\n|^)(?:\\*\\s*)?PHỤ\\s*LỤC\\s*(?:\\*\\s*)?(?=\\n|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_phu_luc_inline",
+    "pattern": "PHỤ\\s*LỤC\\s*(?=\\n)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_tua",
+    "pattern": "(?<=\\n|^)(?:\\*\\s*)?TỰA\\s*(?:\\*\\s*)?(?=\\n|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_tua_inline",
+    "pattern": "TỰA\\s*(?=\\n)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_vai_loi_thua_truoc",
+    "pattern": "(?<=\\n|^)(?:\\*\\s*)?VÀI\\s*LỜI\\s*THƯA\\s*TRƯỚC\\s*(?:\\*\\s*)?(?=\\n|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_broken_running_headers_muc_luc",
+    "pattern": "(?<=\\n|^)(?:\\*\\s*)?MỤC\\s*LỤC\\s*(?:\\*\\s*)?(?=\\n|$)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_calibre_anchors_and_broken_fragments",
+    "pattern": "\\{?\\s*#index_split_[^\\n]*",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_empty_markdown_headings",
+    "pattern": "^#+\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "remove_floating_page_numbers_strict",
+    "pattern": "^\\s*\\*?\\s*\\d+\\s*\\*?\\s*$",
+    "repl": "",
+    "flags": "gm"
+  },
+  {
+    "name": "fix_broken_vietnamese_u_character",
+    "pattern": "ƣ",
+    "repl": "ư",
+    "flags": ""
+  },
+  {
+    "name": "remove_calibre_heading_anchors",
+    "pattern": "\\s*\\{#index_split_[^}\\n]*(\\}|$)",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "fix_title_with_dash_before_text",
+    "pattern": "(ĐẮC NHÂN TÂM)\\s*-",
+    "repl": "$1 ",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_tro_ng",
+    "pattern": "\\b(Tro)\\s+(ng)\\b",
+    "repl": "$1$2",
+    "flags": ""
+  },
+  {
+    "name": "remove_asterisks_around_heading_roman_numerals",
+    "pattern": "(###\\s*)\\*([IVXLCDM]+)\\*",
+    "repl": "$1$2",
+    "flags": ""
+  },
+  {
+    "name": "remove_misplaced_numbers_before_headings",
+    "pattern": "\\s*\\b\\d+\\b(?=\\s*##)",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "remove_trailing_double_asterisks",
+    "pattern": "\\b(\\S+)\\*\\*",
+    "repl": "$1",
+    "flags": "g"
+  },
+  {
+    "name": "remove_lone_asterisks",
+    "pattern": "^\\s*\\*\\s*$",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_cua",
+    "pattern": "\\bcủ\\s+a\\b",
+    "repl": "của",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_thieu",
+    "pattern": "\\bthiệ\\s+u\\b",
+    "repl": "thiệu",
+    "flags": ""
+  },
+  {
+    "name": "remove_isolated_asterisk_line",
+    "pattern": "^\\*$",
+    "repl": "",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "fix_broken_word_mara",
+    "pattern": "\\bma\\s+ra\\b",
+    "repl": "mà",
+    "flags": ""
+  },
+  {
+    "name": "fix_dash_spacing_in_caps",
+    "pattern": "(\\b[A-ZÀ-ỹ]+\\b)\\s*-\\s*(\\b[A-ZÀ-ỹ]+\\b)",
+    "repl": "$1 - $2",
+    "flags": ""
+  },
+  {
+    "name": "remove_repeated_title_at_end",
+    "pattern": "(ĐẮC NHÂN TÂM)\\s+\\1",
+    "repl": "$1",
+    "flags": ""
+  },
+  {
+    "name": "remove_isolated_asterisk_at_start_of_paragraph",
+    "pattern": "\\n\\s*\\*\\s*(?=\\n|$)",
+    "repl": "\\n",
+    "flags": ""
+  },
+  {
+    "name": "fix_merged_uppercase_heading_with_paragraph",
+    "pattern": "(\\n)([A-ZÀ-ỹ\\s]{5,})\\s+([A-ZÀ-ỹ][a-zÀ-ỹ].*?\\b)",
+    "repl": "$1$2\\n\\n$3",
+    "flags": "g"
+  },
+  {
+    "name": "fix_dash_between_uppercase_words",
+    "pattern": "(\\b[A-ZÀ-ỹ]+)\\-([A-ZÀ-ỹ]+)",
+    "repl": "$1 - $2",
+    "flags": "g"
+  },
+  {
+    "name": "remove_duplicate_phrases",
+    "pattern": "\\b([a-zA-ZÀ-ỹ\\s]{4,})\\s+\\1\\b",
+    "repl": "$1",
+    "flags": "g"
+  },
+  {
+    "name": "remove_misplaced_asterisk_around_quotes",
+    "pattern": "\\*\"([^\\n\"]+)\"",
+    "repl": "\"$1\"",
+    "flags": ""
+  },
+  {
+    "name": "remove_stray_single_digit_number",
+    "pattern": "(?<=\\s)\\b\\d\\b(?=\\s)",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_stray_number_before_quoted_text",
+    "pattern": "\\s*\\b\\d+\\b\\s*(\")",
+    "repl": "$1",
+    "flags": ""
+  },
+  {
+    "name": "remove_broken_brackets_text_at_end_of_line",
+    "pattern": "\\[[^\\[\\n]+$",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "remove_excess_spaces_in_italics",
+    "pattern": "\\*\\s*([^\\*\\n]+?)\\s*\\*",
+    "repl": "*$1*",
+    "flags": "g"
+  },
+  {
+    "name": "fix_double_dash_to_em_dash",
+    "pattern": "--",
+    "repl": "—",
+    "flags": "g"
+  },
+  {
+    "name": "remove_trailing_asterisk_after_quotes",
+    "pattern": "(\")\\*",
+    "repl": "$1",
+    "flags": "g"
+  },
+  {
+    "name": "remove_trailing_main_title_footer",
+    "pattern": "\\s*(ĐẮC NHÂN TÂM)\\s*$",
+    "repl": "",
+    "flags": "g"
+  },
+  {
+    "name": "fix_broken_newline_in_heading",
+    "pattern": "\\n\\n",
+    "repl": "\n\n",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_newline_in_paragraph",
+    "pattern": "\\n\\n",
+    "repl": "\n\n",
+    "flags": ""
+  },
+  {
+    "name": "remove_extra_newline_before_heading",
+    "pattern": "\\n{3,}(?=##)",
+    "repl": "\n\n",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_bi_quyet",
+    "pattern": "BÍ QUYẾT ĐỂ THÀNH\\n\\nCÔNG",
+    "repl": "BÍ QUYẾT ĐỂ THÀNH CÔNG",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_socrate",
+    "pattern": "BÍ QUYẾT CỦA SOCRATE\\n\\nTôi",
+    "repl": "BÍ QUYẾT CỦA SOCRATE\n\nTôi",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_phu_luc",
+    "pattern": "PHỤ LỤC\\n\\nCuối",
+    "repl": "PHỤ LỤC\n\nCuối",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_dung_nen",
+    "pattern": "đừng nên\\n\\nrờ",
+    "repl": "đừng nên rờ",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_qui_tac",
+    "pattern": "Qui tắc  phần III\\.\\n\\ndụng",
+    "repl": "Qui tắc phần III. dụng",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_word_bi_quyet_thanh_cong",
+    "pattern": "—BÍ QUYẾT THÀNH CÔNG DALE CARNEGIE \\(NGUYỄN HIẾN LÊ dịch\\)",
+    "repl": "— BÍ QUYẾT THÀNH CÔNG DALE CARNEGIE (NGUYỄN HIẾN LÊ dịch)",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_brackets_footnote",
+    "pattern": "\\[\\[([^\\]]+)\\]\\]",
+    "repl": "[$1]",
+    "flags": "g"
+  },
+  {
+    "name": "fix_broken_word_tro_ng_2",
+    "pattern": "\\b(Tro)\\s+(ng)\\b",
+    "repl": "$1$2",
+    "flags": "g"
+  },
+  {
+    "name": "fix_broken_vietnamese_u_character_2",
+    "pattern": "ƣ",
+    "repl": "ư",
+    "flags": "g"
+  },
+  {
+    "name": "fix_broken_brackets_text_at_end_of_line",
+    "pattern": "\\[[^\\[\\n]+$",
+    "repl": "",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_words_by_numbers",
+    "pattern": "\\b([a-zA-ZÀ-ỹ]+)\\s+\\d+\\s+([a-zA-ZÀ-ỹ]+)\\b",
+    "repl": "$1$2",
+    "flags": "g"
+  },
+  {
+    "name": "fix_broken_bracket_footnote",
+    "pattern": "\\[\\[([^\\]]+)\\]\\]",
+    "repl": "[$1]",
+    "flags": ""
+  },
+  {
+    "name": "fix_broken_heading_thanh_cong",
+    "pattern": "BÍ QUYẾT ĐỂ THÀNH\\n\\nCÔNG",
+    "repl": "BÍ QUYẾT ĐỂ THÀNH CÔNG",
+    "flags": ""
+  },
+  {
+    "name": "fix_bracketed_first_letter",
+    "pattern": "\\b\\[([A-ZÀ-Ỹ])\\]",
+    "repl": "$1",
+    "flags": "g"
+  },
+  {
+    "name": "remove_trailing_bracket",
+    "pattern": "\\[$",
+    "repl": "",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "remove_bracketed_single_uppercase_letter",
+    "pattern": "^\\[[A-Z]\\]",
+    "repl": "",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "fix_missing_space_after_quote",
+    "pattern": "\"([a-z])",
+    "repl": "\" $1",
+    "flags": "g"
+  },
+  {
+    "name": "fix_missing_space_in_saugio",
+    "pattern": "\\bsaugiờ\\b",
+    "repl": "sau giờ",
+    "flags": "g"
+  },
+  {
+    "name": "remove_snowflake_separators",
+    "pattern": "^❉❉❉\\s*",
+    "repl": "",
+    "flags": "re.MULTILINE"
+  },
+  {
+    "name": "fix_broken_emphasis_across_lines",
+    "pattern": "\\*\\s*\\n\\s*\\*",
+    "repl": "",
     "flags": ""
   }
 ]

@@ -3,7 +3,7 @@ import { existsSync } from "fs";
 
 async function cleanFile(inputPath: string, outputPath: string) {
   const scriptDir = dirname(new URL(import.meta.url).pathname);
-  const rulesPath = join(scriptDir, "clean_rules.json");
+  const rulesPath = join(scriptDir, "../clean_rules.json");
 
   if (!existsSync(rulesPath)) {
     console.error(`[ERROR] Rules file not found at: ${rulesPath}`);
